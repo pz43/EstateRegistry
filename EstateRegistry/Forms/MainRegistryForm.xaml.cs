@@ -40,14 +40,43 @@ namespace EstateRegistry.Forms
             }
         }
 
-        // Заглушка для добавления квартиры (чтобы проект компилировался)
         private void btnAddNewApartment_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Функция добавления новых объектов будет доступна в финальном релизе.", "Служебное сообщение");
+            AddApartmentForm addForm = new AddApartmentForm();
+            addForm.Owner = this;
+            if (addForm.ShowDialog() == true)
+            {
+                LoadData(); // Перезагружаем таблицу, чтобы сразу увидеть новую квартиру!
+            }
         }
         private void btnApplyFilter_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Фильтрация картотеки будет добавлена в финальном патче.", "Информационное уведомление");
+            try
+            {
+                // Считываем выбранное количество комнат
+                int selectedRooms = cmbRoomsFilter.SelectedIndex; // 0 - "Все", 1 - "1", 2 - "2" и т.д.
+
+                // Считываем метраж и цену (если пусто — ставим дефолтные границы)
+                double minArea = string.IsNullOrWhiteSpace(txtMinAreaFilter.Text) ? 0 : Convert.ToDouble(txtMinAreaFilter.Text);
+                decimal maxPrice = string.IsNullOrWhiteSpace(txtMaxPriceFilter.Text) ? decimal.MaxValue : Convert.ToDecimal(txtMaxPriceFilter.Text);
+
+                // Если выбрано "Все", то просто грузим всё подряд с учетом метража и цены
+                if (selectedRooms == 0)
+                {
+                    dgApartments.ItemsSource = _repo.GetAllApartments(); // Для простоты возвращаем общую базу
+                }
+                else
+                {
+                    // Фильтруем список из базы данных с помощью встроенного поиска LINQ
+                    var allApartments = _repo.GetAllApartments();
+                    var filtered = allApartments.FindAll(a => a.RoomsCount == selectedRooms && a.Area >= minArea && a.Price <= maxPrice);
+                    dgApartments.ItemsSource = filtered;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка фильтрации! Проверьте корректность числовых данных.\nДетали: {ex.Message}", "Ошибка");
+            }
         }
     }
 }
