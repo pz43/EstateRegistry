@@ -48,5 +48,26 @@ namespace EstateRegistry.DataAccess
             }
             return apartments;
         }
+    public void AddApartment(Apartment apt)
+        {
+            string query = @"INSERT INTO apartments (owner_id, area, rooms_count, floor, total_floors, address, price, status) 
+                     VALUES (@owner, @area, @rooms, @floor, @total, @address, @price, 'available')";
+
+            using (MySql.Data.MySqlClient.MySqlConnection connection = _context.GetConnection())
+            {
+                using (MySql.Data.MySqlClient.MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@owner", apt.OwnerId);
+                    command.Parameters.AddWithValue("@area", apt.Area);
+                    command.Parameters.AddWithValue("@rooms", apt.RoomsCount);
+                    command.Parameters.AddWithValue("@floor", apt.Floor);
+                    command.Parameters.AddWithValue("@total", apt.TotalFloors);
+                    command.Parameters.AddWithValue("@address", apt.Address);
+                    command.Parameters.AddWithValue("@price", apt.Price);
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
     }
 }

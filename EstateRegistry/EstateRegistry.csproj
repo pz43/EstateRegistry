@@ -95,6 +95,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Forms\AddApartmentForm.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\ApplicationForm.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -113,6 +117,9 @@
     <Compile Include="Entities\Apartment.cs" />
     <Compile Include="Entities\Client.cs" />
     <Compile Include="Entities\DealApplication.cs" />
+    <Compile Include="Forms\AddApartmentForm.xaml.cs">
+      <DependentUpon>AddApartmentForm.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\ApplicationForm.xaml.cs">
       <DependentUpon>ApplicationForm.xaml</DependentUpon>
     </Compile>
